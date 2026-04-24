@@ -32,29 +32,37 @@
 #include "consts.h"
 #include "shuffle.inc"
 
-/* Compute steps 1,2 / 3 of Montgomery multiplication */
+/* Compute steps 1,2 / 3 of NTTRU (signed Barrett) multiplication
+ *
+ * The pair (zl, zh) holds (twisted, plain) for the zeta:
+ *   - zl = round(zeta * 2^15 / q)
+ *   - zh = zeta (signed canonical, |zh| < q/2)
+ *
+ * NTTRU product = (b*zh) - (vpmulhrsw(b, zl)) * q,
+ * which matches AArch64 mulmodq (sqrdmulh + mul + mls).
+ */
 .macro mul rh0, rh1, rh2, rh3, zl0=15, zl1=15, zh0=2, zh1=2
-vpmullw %ymm\zl0,%ymm\rh0,%ymm12
-vpmullw %ymm\zl0,%ymm\rh1,%ymm13
+vpmulhrsw %ymm\zl0,%ymm\rh0,%ymm12
+vpmulhrsw %ymm\zl0,%ymm\rh1,%ymm13
 
-vpmullw %ymm\zl1,%ymm\rh2,%ymm14
-vpmullw %ymm\zl1,%ymm\rh3,%ymm15
+vpmulhrsw %ymm\zl1,%ymm\rh2,%ymm14
+vpmulhrsw %ymm\zl1,%ymm\rh3,%ymm15
 
-vpmulhw %ymm\zh0,%ymm\rh0,%ymm\rh0
-vpmulhw %ymm\zh0,%ymm\rh1,%ymm\rh1
+vpmullw %ymm\zh0,%ymm\rh0,%ymm\rh0
+vpmullw %ymm\zh0,%ymm\rh1,%ymm\rh1
 
-vpmulhw %ymm\zh1,%ymm\rh2,%ymm\rh2
-vpmulhw %ymm\zh1,%ymm\rh3,%ymm\rh3
+vpmullw %ymm\zh1,%ymm\rh2,%ymm\rh2
+vpmullw %ymm\zh1,%ymm\rh3,%ymm\rh3
 .endm
 
-/* Compute step 3 / 3 of Montgomery multiplication */
-/* Multiply-high is signed; outputs are bound by 2^15 * q in abs value */
+/* Compute step 3 / 3 of NTTRU multiplication */
+/* %ymm0 holds q; outputs (in %ymm12..15) are the q-multiples to subtract. */
 .macro reduce
-vpmulhw %ymm0,%ymm12,%ymm12
-vpmulhw %ymm0,%ymm13,%ymm13
+vpmullw %ymm0,%ymm12,%ymm12
+vpmullw %ymm0,%ymm13,%ymm13
 
-vpmulhw %ymm0,%ymm14,%ymm14
-vpmulhw %ymm0,%ymm15,%ymm15
+vpmullw %ymm0,%ymm14,%ymm14
+vpmullw %ymm0,%ymm15,%ymm15
 .endm
 
 /* Finish Montgomery multiplication and compute add/sub steps in NTT butterfly

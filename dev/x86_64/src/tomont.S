@@ -71,13 +71,15 @@ movl $0x0D010D01, %eax
 vmovd %eax, %xmm0
 vpbroadcastd %xmm0, %ymm0
 
-// Broadcast 20553 (0x5049) to all elements of ymm1
-movl $0x50495049, %eax
+// NTTRU tomont: multiply by R = 2285 = -1044 (signed canonical)
+//   zc = -1044, zt = -10276 (Barrett twist of -1044)
+// Broadcast -10276 (0xD7DC) to all elements of ymm1 (zt)
+movl $0xD7DCD7DC, %eax
 vmovd %eax, %xmm1
 vpbroadcastd %xmm1, %ymm1
 
-// Broadcast 1353 (0x0549) to all elements of ymm2
-movl $0x05490549, %eax
+// Broadcast -1044 (0xFBEC) to all elements of ymm2 (zc)
+movl $0xFBECFBEC, %eax
 vmovd %eax, %xmm2
 vpbroadcastd %xmm2, %ymm2
 

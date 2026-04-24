@@ -32,11 +32,14 @@ vpand %ymm0,%ymm\x,%ymm\x
 vpaddw %ymm\x,%ymm\r,%ymm\r
 .endm
 
-/* Montgomery multiplication between b and ah,
- * with Montgomery twist of ah in al. */
+/* NTTRU (signed Barrett) multiplication between b and ah,
+ * with Barrett twist of ah in al.
+ *   ah = c (signed canonical, |c| < q/2)
+ *   al = round(c * 2^15 / q)  (Barrett twist)
+ * Result: b * c mod q (in signed canonical range). */
 .macro fqmulprecomp al, ah, b, x=12
-vpmullw %ymm\al,%ymm\b,%ymm\x
-vpmulhw %ymm\ah,%ymm\b,%ymm\b
-vpmulhw %ymm0,%ymm\x,%ymm\x
+vpmulhrsw %ymm\al,%ymm\b,%ymm\x
+vpmullw %ymm\ah,%ymm\b,%ymm\b
+vpmullw %ymm0,%ymm\x,%ymm\x
 vpsubw %ymm\x,%ymm\b,%ymm\b
 .endm

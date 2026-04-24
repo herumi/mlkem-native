@@ -39,53 +39,61 @@
 
 /* Compute four GS butterflies between rh{0,1,2,3} and rl{0,1,2,3}.
  * Butterflies 0,1 use root zh0 and twisted root zl0, and butterflies
- * 2,3 use root zh1 and twisted root zl1
+ * 2,3 use root zh1 and twisted root zl1.
+ *
+ * NTTRU (signed Barrett) form:
+ *   - zl = round(zeta * 2^15 / q)   (twisted)
+ *   - zh = zeta                     (signed canonical, |zh| < q/2)
+ *   product = (d * zh) - vpmulhrsw(d, zl) * q,
+ *            where d = rh - rl is the difference being twiddled.
  * Results are again in rl{0-3} and rh{0-3} */
 .macro butterfly rl0, rl1, rl2, rl3, rh0, rh1, rh2, rh3, zl0=2, zl1=2, zh0=3, zh1=3
 vpsubw %ymm\rl0,%ymm\rh0,%ymm12    /* ymm12 = rh0 - rl0 */
 vpaddw %ymm\rh0,%ymm\rl0,%ymm\rl0  /* rl0   = rh0 + rl0 */
 vpsubw %ymm\rl1,%ymm\rh1,%ymm13    /* ymm13 = rh1 - rl1 */
 
-vpmullw %ymm\zl0,%ymm12,%ymm\rh0    /* rh0   = (rh0 - rl0) * root0_twisted */
+vpmulhrsw %ymm\zl0,%ymm12,%ymm\rh0  /* rh0 = vpmulhrsw(d0, zl0) (NTTRU t) */
 vpaddw %ymm\rh1,%ymm\rl1,%ymm\rl1  /* rl1   = rh1 + rh1 */
 vpsubw %ymm\rl2,%ymm\rh2,%ymm14    /* ymm14 = rh2 - rl2 */
 
-vpmullw %ymm\zl0,%ymm13,%ymm\rh1    /* rh1   = (rh1 - rl1) * root0_twisted */
+vpmulhrsw %ymm\zl0,%ymm13,%ymm\rh1  /* rh1 = vpmulhrsw(d1, zl0) (NTTRU t) */
 vpaddw %ymm\rh2,%ymm\rl2,%ymm\rl2  /* rl2   = rh2 + rl2 */
 vpsubw %ymm\rl3,%ymm\rh3,%ymm15    /* ymm15 = rh3 - rl3 */
 
-vpmullw %ymm\zl1,%ymm14,%ymm\rh2    /* rh2   = (rh2 - rl2) * root1_twisted */
+vpmulhrsw %ymm\zl1,%ymm14,%ymm\rh2  /* rh2 = vpmulhrsw(d2, zl1) (NTTRU t) */
 vpaddw %ymm\rh3,%ymm\rl3,%ymm\rl3  /* rl3   = rh3 + rl3 */
-vpmullw %ymm\zl1,%ymm15,%ymm\rh3    /* rh3   = (rh3 - rl3) * root1_twisted */
+vpmulhrsw %ymm\zl1,%ymm15,%ymm\rh3  /* rh3 = vpmulhrsw(d3, zl1) (NTTRU t) */
 
-vpmulhw %ymm\zh0,%ymm12,%ymm12      /* ymm12 = (rh0 - rl0) * root0 */
-vpmulhw %ymm\zh0,%ymm13,%ymm13      /* ymm13 = (rh1 - rl1) * root0 */
+vpmullw %ymm\zh0,%ymm12,%ymm12      /* ymm12 = d0 * zh0  (low 16 bits) */
+vpmullw %ymm\zh0,%ymm13,%ymm13      /* ymm13 = d1 * zh0 */
 
-vpmulhw %ymm\zh1,%ymm14,%ymm14      /* ymm14 = (rh2 - rl2) * root1 */
-vpmulhw %ymm\zh1,%ymm15,%ymm15      /* ymm15 = (rh3 - rl3) * root1 */
+vpmullw %ymm\zh1,%ymm14,%ymm14      /* ymm14 = d2 * zh1 */
+vpmullw %ymm\zh1,%ymm15,%ymm15      /* ymm15 = d3 * zh1 */
 
-vpmulhw %ymm0,%ymm\rh0,%ymm\rh0     /* rh0 = Q * [(rh0 - rl0) * root0_twisted] */
-vpmulhw %ymm0,%ymm\rh1,%ymm\rh1     /* rh1 = Q * [(rh1 - rl1) * root0_twisted] */
-vpmulhw %ymm0,%ymm\rh2,%ymm\rh2     /* rh2 = Q * [(rh2 - rl2) * root0_twisted] */
-vpmulhw %ymm0,%ymm\rh3,%ymm\rh3     /* rh3 = Q * [(rh3 - rl3) * root0_twisted] */
+vpmullw %ymm0,%ymm\rh0,%ymm\rh0     /* rh0 = q * t0 */
+vpmullw %ymm0,%ymm\rh1,%ymm\rh1     /* rh1 = q * t1 */
+vpmullw %ymm0,%ymm\rh2,%ymm\rh2     /* rh2 = q * t2 */
+vpmullw %ymm0,%ymm\rh3,%ymm\rh3     /* rh3 = q * t3 */
 
-vpsubw %ymm\rh0,%ymm12,%ymm\rh0    /* rh0 = montmul(rh0-rl0, root0) */
-vpsubw %ymm\rh1,%ymm13,%ymm\rh1    /* rh1 = montmul(rh1-rl1, root0) */
-vpsubw %ymm\rh2,%ymm14,%ymm\rh2    /* rh2 = montmul(rh2-rl2, root0) */
-vpsubw %ymm\rh3,%ymm15,%ymm\rh3    /* rh3 = montmul(rh3-rl3, root0) */
+vpsubw %ymm\rh0,%ymm12,%ymm\rh0    /* rh0 = d0*zh0 - q*t0  (NTTRU mul) */
+vpsubw %ymm\rh1,%ymm13,%ymm\rh1    /* rh1 = d1*zh0 - q*t1 */
+vpsubw %ymm\rh2,%ymm14,%ymm\rh2    /* rh2 = d2*zh1 - q*t2 */
+vpsubw %ymm\rh3,%ymm15,%ymm\rh3    /* rh3 = d3*zh1 - q*t3 */
 .endm
 
 .macro intt_levels0t5 off
 /* level 0 */
 /* no bounds assumptions */
 
-// Broadcast -10079 (0xd8a1) to all elements of ymm2
-movl $0xd8a1d8a1, %eax
+// NTTRU final scaling by N^{-1}:
+//   zc = 512 (signed canonical), zt = 5040 (Barrett twist of 512)
+// Broadcast 5040 (0x13B0) to all elements of ymm2 (zt)
+movl $0x13B013B0, %eax
 vmovd %eax, %xmm2
 vpbroadcastd %xmm2, %ymm2
 
-// Broadcast 1441 (0x05a1) to all elements of ymm3
-movl $0x05a105a1, %eax
+// Broadcast 512 (0x0200) to all elements of ymm3 (zc)
+movl $0x02000200, %eax
 vmovd %eax, %xmm3
 vpbroadcastd %xmm3, %ymm3
 

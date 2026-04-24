@@ -43,10 +43,10 @@ PQCP_MLKEM_NATIVE_MLKEM768_tomont_avx2:
         movl $0xd010d01, %eax        # imm = 0xD010D01
         vmovd %eax, %xmm0
         vpbroadcastd %xmm0, %ymm0
-        movl $0x50495049, %eax       # imm = 0x50495049
+        movl $0xd7dcd7dc, %eax       # imm = 0xD7DCD7DC
         vmovd %eax, %xmm1
         vpbroadcastd %xmm1, %ymm1
-        movl $0x5490549, %eax        # imm = 0x5490549
+        movl $0xfbecfbec, %eax       # imm = 0xFBECFBEC
         vmovd %eax, %xmm2
         vpbroadcastd %xmm2, %ymm2
         vmovdqa (%rdi), %ymm3
@@ -57,37 +57,37 @@ PQCP_MLKEM_NATIVE_MLKEM768_tomont_avx2:
         vmovdqa 0xa0(%rdi), %ymm8
         vmovdqa 0xc0(%rdi), %ymm9
         vmovdqa 0xe0(%rdi), %ymm10
-        vpmullw %ymm1, %ymm3, %ymm11
-        vpmulhw %ymm2, %ymm3, %ymm3
-        vpmulhw %ymm0, %ymm11, %ymm11
+        vpmulhrsw %ymm1, %ymm3, %ymm11
+        vpmullw %ymm2, %ymm3, %ymm3
+        vpmullw %ymm0, %ymm11, %ymm11
         vpsubw %ymm11, %ymm3, %ymm3
-        vpmullw %ymm1, %ymm4, %ymm12
-        vpmulhw %ymm2, %ymm4, %ymm4
-        vpmulhw %ymm0, %ymm12, %ymm12
+        vpmulhrsw %ymm1, %ymm4, %ymm12
+        vpmullw %ymm2, %ymm4, %ymm4
+        vpmullw %ymm0, %ymm12, %ymm12
         vpsubw %ymm12, %ymm4, %ymm4
-        vpmullw %ymm1, %ymm5, %ymm13
-        vpmulhw %ymm2, %ymm5, %ymm5
-        vpmulhw %ymm0, %ymm13, %ymm13
+        vpmulhrsw %ymm1, %ymm5, %ymm13
+        vpmullw %ymm2, %ymm5, %ymm5
+        vpmullw %ymm0, %ymm13, %ymm13
         vpsubw %ymm13, %ymm5, %ymm5
-        vpmullw %ymm1, %ymm6, %ymm14
-        vpmulhw %ymm2, %ymm6, %ymm6
-        vpmulhw %ymm0, %ymm14, %ymm14
+        vpmulhrsw %ymm1, %ymm6, %ymm14
+        vpmullw %ymm2, %ymm6, %ymm6
+        vpmullw %ymm0, %ymm14, %ymm14
         vpsubw %ymm14, %ymm6, %ymm6
-        vpmullw %ymm1, %ymm7, %ymm15
-        vpmulhw %ymm2, %ymm7, %ymm7
-        vpmulhw %ymm0, %ymm15, %ymm15
+        vpmulhrsw %ymm1, %ymm7, %ymm15
+        vpmullw %ymm2, %ymm7, %ymm7
+        vpmullw %ymm0, %ymm15, %ymm15
         vpsubw %ymm15, %ymm7, %ymm7
-        vpmullw %ymm1, %ymm8, %ymm11
-        vpmulhw %ymm2, %ymm8, %ymm8
-        vpmulhw %ymm0, %ymm11, %ymm11
+        vpmulhrsw %ymm1, %ymm8, %ymm11
+        vpmullw %ymm2, %ymm8, %ymm8
+        vpmullw %ymm0, %ymm11, %ymm11
         vpsubw %ymm11, %ymm8, %ymm8
-        vpmullw %ymm1, %ymm9, %ymm12
-        vpmulhw %ymm2, %ymm9, %ymm9
-        vpmulhw %ymm0, %ymm12, %ymm12
+        vpmulhrsw %ymm1, %ymm9, %ymm12
+        vpmullw %ymm2, %ymm9, %ymm9
+        vpmullw %ymm0, %ymm12, %ymm12
         vpsubw %ymm12, %ymm9, %ymm9
-        vpmullw %ymm1, %ymm10, %ymm13
-        vpmulhw %ymm2, %ymm10, %ymm10
-        vpmulhw %ymm0, %ymm13, %ymm13
+        vpmulhrsw %ymm1, %ymm10, %ymm13
+        vpmullw %ymm2, %ymm10, %ymm10
+        vpmullw %ymm0, %ymm13, %ymm13
         vpsubw %ymm13, %ymm10, %ymm10
         vmovdqa %ymm3, (%rdi)
         vmovdqa %ymm4, 0x20(%rdi)
@@ -105,37 +105,37 @@ PQCP_MLKEM_NATIVE_MLKEM768_tomont_avx2:
         vmovdqa 0x1a0(%rdi), %ymm8
         vmovdqa 0x1c0(%rdi), %ymm9
         vmovdqa 0x1e0(%rdi), %ymm10
-        vpmullw %ymm1, %ymm3, %ymm11
-        vpmulhw %ymm2, %ymm3, %ymm3
-        vpmulhw %ymm0, %ymm11, %ymm11
+        vpmulhrsw %ymm1, %ymm3, %ymm11
+        vpmullw %ymm2, %ymm3, %ymm3
+        vpmullw %ymm0, %ymm11, %ymm11
         vpsubw %ymm11, %ymm3, %ymm3
-        vpmullw %ymm1, %ymm4, %ymm12
-        vpmulhw %ymm2, %ymm4, %ymm4
-        vpmulhw %ymm0, %ymm12, %ymm12
+        vpmulhrsw %ymm1, %ymm4, %ymm12
+        vpmullw %ymm2, %ymm4, %ymm4
+        vpmullw %ymm0, %ymm12, %ymm12
         vpsubw %ymm12, %ymm4, %ymm4
-        vpmullw %ymm1, %ymm5, %ymm13
-        vpmulhw %ymm2, %ymm5, %ymm5
-        vpmulhw %ymm0, %ymm13, %ymm13
+        vpmulhrsw %ymm1, %ymm5, %ymm13
+        vpmullw %ymm2, %ymm5, %ymm5
+        vpmullw %ymm0, %ymm13, %ymm13
         vpsubw %ymm13, %ymm5, %ymm5
-        vpmullw %ymm1, %ymm6, %ymm14
-        vpmulhw %ymm2, %ymm6, %ymm6
-        vpmulhw %ymm0, %ymm14, %ymm14
+        vpmulhrsw %ymm1, %ymm6, %ymm14
+        vpmullw %ymm2, %ymm6, %ymm6
+        vpmullw %ymm0, %ymm14, %ymm14
         vpsubw %ymm14, %ymm6, %ymm6
-        vpmullw %ymm1, %ymm7, %ymm15
-        vpmulhw %ymm2, %ymm7, %ymm7
-        vpmulhw %ymm0, %ymm15, %ymm15
+        vpmulhrsw %ymm1, %ymm7, %ymm15
+        vpmullw %ymm2, %ymm7, %ymm7
+        vpmullw %ymm0, %ymm15, %ymm15
         vpsubw %ymm15, %ymm7, %ymm7
-        vpmullw %ymm1, %ymm8, %ymm11
-        vpmulhw %ymm2, %ymm8, %ymm8
-        vpmulhw %ymm0, %ymm11, %ymm11
+        vpmulhrsw %ymm1, %ymm8, %ymm11
+        vpmullw %ymm2, %ymm8, %ymm8
+        vpmullw %ymm0, %ymm11, %ymm11
         vpsubw %ymm11, %ymm8, %ymm8
-        vpmullw %ymm1, %ymm9, %ymm12
-        vpmulhw %ymm2, %ymm9, %ymm9
-        vpmulhw %ymm0, %ymm12, %ymm12
+        vpmulhrsw %ymm1, %ymm9, %ymm12
+        vpmullw %ymm2, %ymm9, %ymm9
+        vpmullw %ymm0, %ymm12, %ymm12
         vpsubw %ymm12, %ymm9, %ymm9
-        vpmullw %ymm1, %ymm10, %ymm13
-        vpmulhw %ymm2, %ymm10, %ymm10
-        vpmulhw %ymm0, %ymm13, %ymm13
+        vpmulhrsw %ymm1, %ymm10, %ymm13
+        vpmullw %ymm2, %ymm10, %ymm10
+        vpmullw %ymm0, %ymm13, %ymm13
         vpsubw %ymm13, %ymm10, %ymm10
         vmovdqa %ymm3, 0x100(%rdi)
         vmovdqa %ymm4, 0x120(%rdi)

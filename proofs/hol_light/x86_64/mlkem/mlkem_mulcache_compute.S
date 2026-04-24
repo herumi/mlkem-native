@@ -28,12 +28,12 @@ PQCP_MLKEM_NATIVE_MLKEM768_poly_mulcache_compute_avx2:
         vmovdqa 0x60(%rsi), %ymm3
         vmovdqa 0x3e0(%rdx), %ymm4
         vmovdqa 0x460(%rdx), %ymm1
-        vpmullw %ymm2, %ymm1, %ymm5
-        vpmullw %ymm3, %ymm1, %ymm6
-        vpmulhw %ymm2, %ymm4, %ymm7
-        vpmulhw %ymm3, %ymm4, %ymm8
-        vpmulhw %ymm5, %ymm0, %ymm9
-        vpmulhw %ymm6, %ymm0, %ymm10
+        vpmulhrsw %ymm2, %ymm1, %ymm5
+        vpmulhrsw %ymm3, %ymm1, %ymm6
+        vpmullw %ymm2, %ymm4, %ymm7
+        vpmullw %ymm3, %ymm4, %ymm8
+        vpmullw %ymm5, %ymm0, %ymm9
+        vpmullw %ymm6, %ymm0, %ymm10
         vpsubw %ymm9, %ymm7, %ymm7
         vpsubw %ymm10, %ymm8, %ymm8
         vmovdqa %ymm7, (%rdi)
@@ -42,12 +42,12 @@ PQCP_MLKEM_NATIVE_MLKEM768_poly_mulcache_compute_avx2:
         vmovdqa 0xe0(%rsi), %ymm3
         vmovdqa 0x400(%rdx), %ymm4
         vmovdqa 0x480(%rdx), %ymm1
-        vpmullw %ymm2, %ymm1, %ymm5
-        vpmullw %ymm3, %ymm1, %ymm6
-        vpmulhw %ymm2, %ymm4, %ymm7
-        vpmulhw %ymm3, %ymm4, %ymm8
-        vpmulhw %ymm5, %ymm0, %ymm9
-        vpmulhw %ymm6, %ymm0, %ymm10
+        vpmulhrsw %ymm2, %ymm1, %ymm5
+        vpmulhrsw %ymm3, %ymm1, %ymm6
+        vpmullw %ymm2, %ymm4, %ymm7
+        vpmullw %ymm3, %ymm4, %ymm8
+        vpmullw %ymm5, %ymm0, %ymm9
+        vpmullw %ymm6, %ymm0, %ymm10
         vpsubw %ymm9, %ymm7, %ymm7
         vpsubw %ymm10, %ymm8, %ymm8
         vmovdqa %ymm7, 0x40(%rdi)
@@ -56,12 +56,12 @@ PQCP_MLKEM_NATIVE_MLKEM768_poly_mulcache_compute_avx2:
         vmovdqa 0x160(%rsi), %ymm3
         vmovdqa 0x420(%rdx), %ymm4
         vmovdqa 0x4a0(%rdx), %ymm1
-        vpmullw %ymm2, %ymm1, %ymm5
-        vpmullw %ymm3, %ymm1, %ymm6
-        vpmulhw %ymm2, %ymm4, %ymm7
-        vpmulhw %ymm3, %ymm4, %ymm8
-        vpmulhw %ymm5, %ymm0, %ymm9
-        vpmulhw %ymm6, %ymm0, %ymm10
+        vpmulhrsw %ymm2, %ymm1, %ymm5
+        vpmulhrsw %ymm3, %ymm1, %ymm6
+        vpmullw %ymm2, %ymm4, %ymm7
+        vpmullw %ymm3, %ymm4, %ymm8
+        vpmullw %ymm5, %ymm0, %ymm9
+        vpmullw %ymm6, %ymm0, %ymm10
         vpsubw %ymm9, %ymm7, %ymm7
         vpsubw %ymm10, %ymm8, %ymm8
         vmovdqa %ymm7, 0x80(%rdi)
@@ -70,12 +70,12 @@ PQCP_MLKEM_NATIVE_MLKEM768_poly_mulcache_compute_avx2:
         vmovdqa 0x1e0(%rsi), %ymm3
         vmovdqa 0x440(%rdx), %ymm4
         vmovdqa 0x4c0(%rdx), %ymm1
-        vpmullw %ymm2, %ymm1, %ymm5
-        vpmullw %ymm3, %ymm1, %ymm6
-        vpmulhw %ymm2, %ymm4, %ymm7
-        vpmulhw %ymm3, %ymm4, %ymm8
-        vpmulhw %ymm5, %ymm0, %ymm9
-        vpmulhw %ymm6, %ymm0, %ymm10
+        vpmulhrsw %ymm2, %ymm1, %ymm5
+        vpmulhrsw %ymm3, %ymm1, %ymm6
+        vpmullw %ymm2, %ymm4, %ymm7
+        vpmullw %ymm3, %ymm4, %ymm8
+        vpmullw %ymm5, %ymm0, %ymm9
+        vpmullw %ymm6, %ymm0, %ymm10
         vpsubw %ymm9, %ymm7, %ymm7
         vpsubw %ymm10, %ymm8, %ymm8
         vmovdqa %ymm7, 0xc0(%rdi)

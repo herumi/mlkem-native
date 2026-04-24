@@ -16,13 +16,15 @@ vmovdqa (64*\i+48)*2(%rsi), %ymm3
 vmovdqa (MLK_AVX2_BACKEND_DATA_OFFSET_MULCACHE_TWIDDLES + 16*\i)*2(%rdx), %ymm4
 vmovdqa (MLK_AVX2_BACKEND_DATA_OFFSET_MULCACHE_TWIDDLES + 64 + 16*\i)*2(%rdx), %ymm1
 
-vpmullw %ymm2, %ymm1, %ymm5
-vpmullw %ymm3, %ymm1, %ymm6
+// NTTRU reduction: r = src*zc - vpmulhrsw(src, zt) * q
+// ymm4 = zc (plain zeta, signed canonical), ymm1 = zt (Barrett twist)
+vpmulhrsw %ymm2, %ymm1, %ymm5
+vpmulhrsw %ymm3, %ymm1, %ymm6
 
-vpmulhw %ymm2, %ymm4, %ymm7
-vpmulhw %ymm3, %ymm4, %ymm8
-vpmulhw %ymm5, %ymm0, %ymm9
-vpmulhw %ymm6, %ymm0, %ymm10
+vpmullw %ymm2, %ymm4, %ymm7
+vpmullw %ymm3, %ymm4, %ymm8
+vpmullw %ymm5, %ymm0, %ymm9
+vpmullw %ymm6, %ymm0, %ymm10
 
 vpsubw %ymm9, %ymm7, %ymm7
 vpsubw %ymm10, %ymm8, %ymm8

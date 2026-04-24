@@ -49,51 +49,51 @@ PQCP_MLKEM_NATIVE_MLKEM768_invntt_avx2:
         movl $0xd010d01, %eax        # imm = 0xD010D01
         vmovd %eax, %xmm0
         vpbroadcastd %xmm0, %ymm0
-        movl $0xd8a1d8a1, %eax       # imm = 0xD8A1D8A1
+        movl $0x13b013b0, %eax       # imm = 0x13B013B0
         vmovd %eax, %xmm2
         vpbroadcastd %xmm2, %ymm2
-        movl $0x5a105a1, %eax        # imm = 0x5A105A1
+        movl $0x2000200, %eax        # imm = 0x2000200
         vmovd %eax, %xmm3
         vpbroadcastd %xmm3, %ymm3
         vmovdqa (%rdi), %ymm4
         vmovdqa 0x40(%rdi), %ymm6
         vmovdqa 0x20(%rdi), %ymm5
         vmovdqa 0x60(%rdi), %ymm7
-        vpmullw %ymm2, %ymm4, %ymm12
-        vpmulhw %ymm3, %ymm4, %ymm4
-        vpmulhw %ymm0, %ymm12, %ymm12
+        vpmulhrsw %ymm2, %ymm4, %ymm12
+        vpmullw %ymm3, %ymm4, %ymm4
+        vpmullw %ymm0, %ymm12, %ymm12
         vpsubw %ymm12, %ymm4, %ymm4
-        vpmullw %ymm2, %ymm6, %ymm12
-        vpmulhw %ymm3, %ymm6, %ymm6
-        vpmulhw %ymm0, %ymm12, %ymm12
+        vpmulhrsw %ymm2, %ymm6, %ymm12
+        vpmullw %ymm3, %ymm6, %ymm6
+        vpmullw %ymm0, %ymm12, %ymm12
         vpsubw %ymm12, %ymm6, %ymm6
-        vpmullw %ymm2, %ymm5, %ymm12
-        vpmulhw %ymm3, %ymm5, %ymm5
-        vpmulhw %ymm0, %ymm12, %ymm12
+        vpmulhrsw %ymm2, %ymm5, %ymm12
+        vpmullw %ymm3, %ymm5, %ymm5
+        vpmullw %ymm0, %ymm12, %ymm12
         vpsubw %ymm12, %ymm5, %ymm5
-        vpmullw %ymm2, %ymm7, %ymm12
-        vpmulhw %ymm3, %ymm7, %ymm7
-        vpmulhw %ymm0, %ymm12, %ymm12
+        vpmulhrsw %ymm2, %ymm7, %ymm12
+        vpmullw %ymm3, %ymm7, %ymm7
+        vpmullw %ymm0, %ymm12, %ymm12
         vpsubw %ymm12, %ymm7, %ymm7
         vmovdqa 0x80(%rdi), %ymm8
         vmovdqa 0xc0(%rdi), %ymm10
         vmovdqa 0xa0(%rdi), %ymm9
         vmovdqa 0xe0(%rdi), %ymm11
-        vpmullw %ymm2, %ymm8, %ymm12
-        vpmulhw %ymm3, %ymm8, %ymm8
-        vpmulhw %ymm0, %ymm12, %ymm12
+        vpmulhrsw %ymm2, %ymm8, %ymm12
+        vpmullw %ymm3, %ymm8, %ymm8
+        vpmullw %ymm0, %ymm12, %ymm12
         vpsubw %ymm12, %ymm8, %ymm8
-        vpmullw %ymm2, %ymm10, %ymm12
-        vpmulhw %ymm3, %ymm10, %ymm10
-        vpmulhw %ymm0, %ymm12, %ymm12
+        vpmulhrsw %ymm2, %ymm10, %ymm12
+        vpmullw %ymm3, %ymm10, %ymm10
+        vpmullw %ymm0, %ymm12, %ymm12
         vpsubw %ymm12, %ymm10, %ymm10
-        vpmullw %ymm2, %ymm9, %ymm12
-        vpmulhw %ymm3, %ymm9, %ymm9
-        vpmulhw %ymm0, %ymm12, %ymm12
+        vpmulhrsw %ymm2, %ymm9, %ymm12
+        vpmullw %ymm3, %ymm9, %ymm9
+        vpmullw %ymm0, %ymm12, %ymm12
         vpsubw %ymm12, %ymm9, %ymm9
-        vpmullw %ymm2, %ymm11, %ymm12
-        vpmulhw %ymm3, %ymm11, %ymm11
-        vpmulhw %ymm0, %ymm12, %ymm12
+        vpmulhrsw %ymm2, %ymm11, %ymm12
+        vpmullw %ymm3, %ymm11, %ymm11
+        vpmullw %ymm0, %ymm12, %ymm12
         vpsubw %ymm12, %ymm11, %ymm11
         vpermq $0x4e, 0x3a0(%rsi), %ymm15 # ymm15 = mem[2,3,0,1]
         vpermq $0x4e, 0x360(%rsi), %ymm1 # ymm1 = mem[2,3,0,1]
@@ -107,23 +107,23 @@ PQCP_MLKEM_NATIVE_MLKEM768_invntt_avx2:
         vpsubw %ymm4, %ymm6, %ymm12
         vpaddw %ymm6, %ymm4, %ymm4
         vpsubw %ymm5, %ymm7, %ymm13
-        vpmullw %ymm15, %ymm12, %ymm6
+        vpmulhrsw %ymm15, %ymm12, %ymm6
         vpaddw %ymm7, %ymm5, %ymm5
         vpsubw %ymm8, %ymm10, %ymm14
-        vpmullw %ymm15, %ymm13, %ymm7
+        vpmulhrsw %ymm15, %ymm13, %ymm7
         vpaddw %ymm10, %ymm8, %ymm8
         vpsubw %ymm9, %ymm11, %ymm15
-        vpmullw %ymm1, %ymm14, %ymm10
+        vpmulhrsw %ymm1, %ymm14, %ymm10
         vpaddw %ymm11, %ymm9, %ymm9
-        vpmullw %ymm1, %ymm15, %ymm11
-        vpmulhw %ymm2, %ymm12, %ymm12
-        vpmulhw %ymm2, %ymm13, %ymm13
-        vpmulhw %ymm3, %ymm14, %ymm14
-        vpmulhw %ymm3, %ymm15, %ymm15
-        vpmulhw %ymm0, %ymm6, %ymm6
-        vpmulhw %ymm0, %ymm7, %ymm7
-        vpmulhw %ymm0, %ymm10, %ymm10
-        vpmulhw %ymm0, %ymm11, %ymm11
+        vpmulhrsw %ymm1, %ymm15, %ymm11
+        vpmullw %ymm2, %ymm12, %ymm12
+        vpmullw %ymm2, %ymm13, %ymm13
+        vpmullw %ymm3, %ymm14, %ymm14
+        vpmullw %ymm3, %ymm15, %ymm15
+        vpmullw %ymm0, %ymm6, %ymm6
+        vpmullw %ymm0, %ymm7, %ymm7
+        vpmullw %ymm0, %ymm10, %ymm10
+        vpmullw %ymm0, %ymm11, %ymm11
         vpsubw %ymm6, %ymm12, %ymm6
         vpsubw %ymm7, %ymm13, %ymm7
         vpsubw %ymm10, %ymm14, %ymm10
@@ -136,23 +136,23 @@ PQCP_MLKEM_NATIVE_MLKEM768_invntt_avx2:
         vpsubw %ymm4, %ymm8, %ymm12
         vpaddw %ymm8, %ymm4, %ymm4
         vpsubw %ymm5, %ymm9, %ymm13
-        vpmullw %ymm2, %ymm12, %ymm8
+        vpmulhrsw %ymm2, %ymm12, %ymm8
         vpaddw %ymm9, %ymm5, %ymm5
         vpsubw %ymm6, %ymm10, %ymm14
-        vpmullw %ymm2, %ymm13, %ymm9
+        vpmulhrsw %ymm2, %ymm13, %ymm9
         vpaddw %ymm10, %ymm6, %ymm6
         vpsubw %ymm7, %ymm11, %ymm15
-        vpmullw %ymm2, %ymm14, %ymm10
+        vpmulhrsw %ymm2, %ymm14, %ymm10
         vpaddw %ymm11, %ymm7, %ymm7
-        vpmullw %ymm2, %ymm15, %ymm11
-        vpmulhw %ymm3, %ymm12, %ymm12
-        vpmulhw %ymm3, %ymm13, %ymm13
-        vpmulhw %ymm3, %ymm14, %ymm14
-        vpmulhw %ymm3, %ymm15, %ymm15
-        vpmulhw %ymm0, %ymm8, %ymm8
-        vpmulhw %ymm0, %ymm9, %ymm9
-        vpmulhw %ymm0, %ymm10, %ymm10
-        vpmulhw %ymm0, %ymm11, %ymm11
+        vpmulhrsw %ymm2, %ymm15, %ymm11
+        vpmullw %ymm3, %ymm12, %ymm12
+        vpmullw %ymm3, %ymm13, %ymm13
+        vpmullw %ymm3, %ymm14, %ymm14
+        vpmullw %ymm3, %ymm15, %ymm15
+        vpmullw %ymm0, %ymm8, %ymm8
+        vpmullw %ymm0, %ymm9, %ymm9
+        vpmullw %ymm0, %ymm10, %ymm10
+        vpmullw %ymm0, %ymm11, %ymm11
         vpsubw %ymm8, %ymm12, %ymm8
         vpsubw %ymm9, %ymm13, %ymm9
         vpsubw %ymm10, %ymm14, %ymm10
@@ -179,23 +179,23 @@ PQCP_MLKEM_NATIVE_MLKEM768_invntt_avx2:
         vpsubw %ymm3, %ymm5, %ymm12
         vpaddw %ymm5, %ymm3, %ymm3
         vpsubw %ymm4, %ymm7, %ymm13
-        vpmullw %ymm2, %ymm12, %ymm5
+        vpmulhrsw %ymm2, %ymm12, %ymm5
         vpaddw %ymm7, %ymm4, %ymm4
         vpsubw %ymm6, %ymm9, %ymm14
-        vpmullw %ymm2, %ymm13, %ymm7
+        vpmulhrsw %ymm2, %ymm13, %ymm7
         vpaddw %ymm9, %ymm6, %ymm6
         vpsubw %ymm8, %ymm11, %ymm15
-        vpmullw %ymm2, %ymm14, %ymm9
+        vpmulhrsw %ymm2, %ymm14, %ymm9
         vpaddw %ymm11, %ymm8, %ymm8
-        vpmullw %ymm2, %ymm15, %ymm11
-        vpmulhw %ymm10, %ymm12, %ymm12
-        vpmulhw %ymm10, %ymm13, %ymm13
-        vpmulhw %ymm10, %ymm14, %ymm14
-        vpmulhw %ymm10, %ymm15, %ymm15
-        vpmulhw %ymm0, %ymm5, %ymm5
-        vpmulhw %ymm0, %ymm7, %ymm7
-        vpmulhw %ymm0, %ymm9, %ymm9
-        vpmulhw %ymm0, %ymm11, %ymm11
+        vpmulhrsw %ymm2, %ymm15, %ymm11
+        vpmullw %ymm10, %ymm12, %ymm12
+        vpmullw %ymm10, %ymm13, %ymm13
+        vpmullw %ymm10, %ymm14, %ymm14
+        vpmullw %ymm10, %ymm15, %ymm15
+        vpmullw %ymm0, %ymm5, %ymm5
+        vpmullw %ymm0, %ymm7, %ymm7
+        vpmullw %ymm0, %ymm9, %ymm9
+        vpmullw %ymm0, %ymm11, %ymm11
         vpsubw %ymm5, %ymm12, %ymm5
         vpsubw %ymm7, %ymm13, %ymm7
         vpsubw %ymm9, %ymm14, %ymm9
@@ -228,23 +228,23 @@ PQCP_MLKEM_NATIVE_MLKEM768_invntt_avx2:
         vpsubw %ymm10, %ymm4, %ymm12
         vpaddw %ymm4, %ymm10, %ymm10
         vpsubw %ymm3, %ymm8, %ymm13
-        vpmullw %ymm2, %ymm12, %ymm4
+        vpmulhrsw %ymm2, %ymm12, %ymm4
         vpaddw %ymm8, %ymm3, %ymm3
         vpsubw %ymm6, %ymm7, %ymm14
-        vpmullw %ymm2, %ymm13, %ymm8
+        vpmulhrsw %ymm2, %ymm13, %ymm8
         vpaddw %ymm7, %ymm6, %ymm6
         vpsubw %ymm5, %ymm11, %ymm15
-        vpmullw %ymm2, %ymm14, %ymm7
+        vpmulhrsw %ymm2, %ymm14, %ymm7
         vpaddw %ymm11, %ymm5, %ymm5
-        vpmullw %ymm2, %ymm15, %ymm11
-        vpmulhw %ymm9, %ymm12, %ymm12
-        vpmulhw %ymm9, %ymm13, %ymm13
-        vpmulhw %ymm9, %ymm14, %ymm14
-        vpmulhw %ymm9, %ymm15, %ymm15
-        vpmulhw %ymm0, %ymm4, %ymm4
-        vpmulhw %ymm0, %ymm8, %ymm8
-        vpmulhw %ymm0, %ymm7, %ymm7
-        vpmulhw %ymm0, %ymm11, %ymm11
+        vpmulhrsw %ymm2, %ymm15, %ymm11
+        vpmullw %ymm9, %ymm12, %ymm12
+        vpmullw %ymm9, %ymm13, %ymm13
+        vpmullw %ymm9, %ymm14, %ymm14
+        vpmullw %ymm9, %ymm15, %ymm15
+        vpmullw %ymm0, %ymm4, %ymm4
+        vpmullw %ymm0, %ymm8, %ymm8
+        vpmullw %ymm0, %ymm7, %ymm7
+        vpmullw %ymm0, %ymm11, %ymm11
         vpsubw %ymm4, %ymm12, %ymm4
         vpsubw %ymm8, %ymm13, %ymm8
         vpsubw %ymm7, %ymm14, %ymm7
@@ -266,23 +266,23 @@ PQCP_MLKEM_NATIVE_MLKEM768_invntt_avx2:
         vpsubw %ymm9, %ymm3, %ymm12
         vpaddw %ymm3, %ymm9, %ymm9
         vpsubw %ymm10, %ymm5, %ymm13
-        vpmullw %ymm2, %ymm12, %ymm3
+        vpmulhrsw %ymm2, %ymm12, %ymm3
         vpaddw %ymm5, %ymm10, %ymm10
         vpsubw %ymm6, %ymm8, %ymm14
-        vpmullw %ymm2, %ymm13, %ymm5
+        vpmulhrsw %ymm2, %ymm13, %ymm5
         vpaddw %ymm8, %ymm6, %ymm6
         vpsubw %ymm4, %ymm11, %ymm15
-        vpmullw %ymm2, %ymm14, %ymm8
+        vpmulhrsw %ymm2, %ymm14, %ymm8
         vpaddw %ymm11, %ymm4, %ymm4
-        vpmullw %ymm2, %ymm15, %ymm11
-        vpmulhw %ymm7, %ymm12, %ymm12
-        vpmulhw %ymm7, %ymm13, %ymm13
-        vpmulhw %ymm7, %ymm14, %ymm14
-        vpmulhw %ymm7, %ymm15, %ymm15
-        vpmulhw %ymm0, %ymm3, %ymm3
-        vpmulhw %ymm0, %ymm5, %ymm5
-        vpmulhw %ymm0, %ymm8, %ymm8
-        vpmulhw %ymm0, %ymm11, %ymm11
+        vpmulhrsw %ymm2, %ymm15, %ymm11
+        vpmullw %ymm7, %ymm12, %ymm12
+        vpmullw %ymm7, %ymm13, %ymm13
+        vpmullw %ymm7, %ymm14, %ymm14
+        vpmullw %ymm7, %ymm15, %ymm15
+        vpmullw %ymm0, %ymm3, %ymm3
+        vpmullw %ymm0, %ymm5, %ymm5
+        vpmullw %ymm0, %ymm8, %ymm8
+        vpmullw %ymm0, %ymm11, %ymm11
         vpsubw %ymm3, %ymm12, %ymm3
         vpsubw %ymm5, %ymm13, %ymm5
         vpsubw %ymm8, %ymm14, %ymm8
@@ -304,23 +304,23 @@ PQCP_MLKEM_NATIVE_MLKEM768_invntt_avx2:
         vpsubw %ymm7, %ymm10, %ymm12
         vpaddw %ymm10, %ymm7, %ymm7
         vpsubw %ymm9, %ymm4, %ymm13
-        vpmullw %ymm2, %ymm12, %ymm10
+        vpmulhrsw %ymm2, %ymm12, %ymm10
         vpaddw %ymm4, %ymm9, %ymm9
         vpsubw %ymm6, %ymm5, %ymm14
-        vpmullw %ymm2, %ymm13, %ymm4
+        vpmulhrsw %ymm2, %ymm13, %ymm4
         vpaddw %ymm5, %ymm6, %ymm6
         vpsubw %ymm3, %ymm11, %ymm15
-        vpmullw %ymm2, %ymm14, %ymm5
+        vpmulhrsw %ymm2, %ymm14, %ymm5
         vpaddw %ymm11, %ymm3, %ymm3
-        vpmullw %ymm2, %ymm15, %ymm11
-        vpmulhw %ymm8, %ymm12, %ymm12
-        vpmulhw %ymm8, %ymm13, %ymm13
-        vpmulhw %ymm8, %ymm14, %ymm14
-        vpmulhw %ymm8, %ymm15, %ymm15
-        vpmulhw %ymm0, %ymm10, %ymm10
-        vpmulhw %ymm0, %ymm4, %ymm4
-        vpmulhw %ymm0, %ymm5, %ymm5
-        vpmulhw %ymm0, %ymm11, %ymm11
+        vpmulhrsw %ymm2, %ymm15, %ymm11
+        vpmullw %ymm8, %ymm12, %ymm12
+        vpmullw %ymm8, %ymm13, %ymm13
+        vpmullw %ymm8, %ymm14, %ymm14
+        vpmullw %ymm8, %ymm15, %ymm15
+        vpmullw %ymm0, %ymm10, %ymm10
+        vpmullw %ymm0, %ymm4, %ymm4
+        vpmullw %ymm0, %ymm5, %ymm5
+        vpmullw %ymm0, %ymm11, %ymm11
         vpsubw %ymm10, %ymm12, %ymm10
         vpsubw %ymm4, %ymm13, %ymm4
         vpsubw %ymm5, %ymm14, %ymm5
@@ -337,51 +337,51 @@ PQCP_MLKEM_NATIVE_MLKEM768_invntt_avx2:
         vmovdqa %ymm4, 0xa0(%rdi)
         vmovdqa %ymm5, 0xc0(%rdi)
         vmovdqa %ymm11, 0xe0(%rdi)
-        movl $0xd8a1d8a1, %eax       # imm = 0xD8A1D8A1
+        movl $0x13b013b0, %eax       # imm = 0x13B013B0
         vmovd %eax, %xmm2
         vpbroadcastd %xmm2, %ymm2
-        movl $0x5a105a1, %eax        # imm = 0x5A105A1
+        movl $0x2000200, %eax        # imm = 0x2000200
         vmovd %eax, %xmm3
         vpbroadcastd %xmm3, %ymm3
         vmovdqa 0x100(%rdi), %ymm4
         vmovdqa 0x140(%rdi), %ymm6
         vmovdqa 0x120(%rdi), %ymm5
         vmovdqa 0x160(%rdi), %ymm7
-        vpmullw %ymm2, %ymm4, %ymm12
-        vpmulhw %ymm3, %ymm4, %ymm4
-        vpmulhw %ymm0, %ymm12, %ymm12
+        vpmulhrsw %ymm2, %ymm4, %ymm12
+        vpmullw %ymm3, %ymm4, %ymm4
+        vpmullw %ymm0, %ymm12, %ymm12
         vpsubw %ymm12, %ymm4, %ymm4
-        vpmullw %ymm2, %ymm6, %ymm12
-        vpmulhw %ymm3, %ymm6, %ymm6
-        vpmulhw %ymm0, %ymm12, %ymm12
+        vpmulhrsw %ymm2, %ymm6, %ymm12
+        vpmullw %ymm3, %ymm6, %ymm6
+        vpmullw %ymm0, %ymm12, %ymm12
         vpsubw %ymm12, %ymm6, %ymm6
-        vpmullw %ymm2, %ymm5, %ymm12
-        vpmulhw %ymm3, %ymm5, %ymm5
-        vpmulhw %ymm0, %ymm12, %ymm12
+        vpmulhrsw %ymm2, %ymm5, %ymm12
+        vpmullw %ymm3, %ymm5, %ymm5
+        vpmullw %ymm0, %ymm12, %ymm12
         vpsubw %ymm12, %ymm5, %ymm5
-        vpmullw %ymm2, %ymm7, %ymm12
-        vpmulhw %ymm3, %ymm7, %ymm7
-        vpmulhw %ymm0, %ymm12, %ymm12
+        vpmulhrsw %ymm2, %ymm7, %ymm12
+        vpmullw %ymm3, %ymm7, %ymm7
+        vpmullw %ymm0, %ymm12, %ymm12
         vpsubw %ymm12, %ymm7, %ymm7
         vmovdqa 0x180(%rdi), %ymm8
         vmovdqa 0x1c0(%rdi), %ymm10
         vmovdqa 0x1a0(%rdi), %ymm9
         vmovdqa 0x1e0(%rdi), %ymm11
-        vpmullw %ymm2, %ymm8, %ymm12
-        vpmulhw %ymm3, %ymm8, %ymm8
-        vpmulhw %ymm0, %ymm12, %ymm12
+        vpmulhrsw %ymm2, %ymm8, %ymm12
+        vpmullw %ymm3, %ymm8, %ymm8
+        vpmullw %ymm0, %ymm12, %ymm12
         vpsubw %ymm12, %ymm8, %ymm8
-        vpmullw %ymm2, %ymm10, %ymm12
-        vpmulhw %ymm3, %ymm10, %ymm10
-        vpmulhw %ymm0, %ymm12, %ymm12
+        vpmulhrsw %ymm2, %ymm10, %ymm12
+        vpmullw %ymm3, %ymm10, %ymm10
+        vpmullw %ymm0, %ymm12, %ymm12
         vpsubw %ymm12, %ymm10, %ymm10
-        vpmullw %ymm2, %ymm9, %ymm12
-        vpmulhw %ymm3, %ymm9, %ymm9
-        vpmulhw %ymm0, %ymm12, %ymm12
+        vpmulhrsw %ymm2, %ymm9, %ymm12
+        vpmullw %ymm3, %ymm9, %ymm9
+        vpmullw %ymm0, %ymm12, %ymm12
         vpsubw %ymm12, %ymm9, %ymm9
-        vpmullw %ymm2, %ymm11, %ymm12
-        vpmulhw %ymm3, %ymm11, %ymm11
-        vpmulhw %ymm0, %ymm12, %ymm12
+        vpmulhrsw %ymm2, %ymm11, %ymm12
+        vpmullw %ymm3, %ymm11, %ymm11
+        vpmullw %ymm0, %ymm12, %ymm12
         vpsubw %ymm12, %ymm11, %ymm11
         vpermq $0x4e, 0x1e0(%rsi), %ymm15 # ymm15 = mem[2,3,0,1]
         vpermq $0x4e, 0x1a0(%rsi), %ymm1 # ymm1 = mem[2,3,0,1]
@@ -395,23 +395,23 @@ PQCP_MLKEM_NATIVE_MLKEM768_invntt_avx2:
         vpsubw %ymm4, %ymm6, %ymm12
         vpaddw %ymm6, %ymm4, %ymm4
         vpsubw %ymm5, %ymm7, %ymm13
-        vpmullw %ymm15, %ymm12, %ymm6
+        vpmulhrsw %ymm15, %ymm12, %ymm6
         vpaddw %ymm7, %ymm5, %ymm5
         vpsubw %ymm8, %ymm10, %ymm14
-        vpmullw %ymm15, %ymm13, %ymm7
+        vpmulhrsw %ymm15, %ymm13, %ymm7
         vpaddw %ymm10, %ymm8, %ymm8
         vpsubw %ymm9, %ymm11, %ymm15
-        vpmullw %ymm1, %ymm14, %ymm10
+        vpmulhrsw %ymm1, %ymm14, %ymm10
         vpaddw %ymm11, %ymm9, %ymm9
-        vpmullw %ymm1, %ymm15, %ymm11
-        vpmulhw %ymm2, %ymm12, %ymm12
-        vpmulhw %ymm2, %ymm13, %ymm13
-        vpmulhw %ymm3, %ymm14, %ymm14
-        vpmulhw %ymm3, %ymm15, %ymm15
-        vpmulhw %ymm0, %ymm6, %ymm6
-        vpmulhw %ymm0, %ymm7, %ymm7
-        vpmulhw %ymm0, %ymm10, %ymm10
-        vpmulhw %ymm0, %ymm11, %ymm11
+        vpmulhrsw %ymm1, %ymm15, %ymm11
+        vpmullw %ymm2, %ymm12, %ymm12
+        vpmullw %ymm2, %ymm13, %ymm13
+        vpmullw %ymm3, %ymm14, %ymm14
+        vpmullw %ymm3, %ymm15, %ymm15
+        vpmullw %ymm0, %ymm6, %ymm6
+        vpmullw %ymm0, %ymm7, %ymm7
+        vpmullw %ymm0, %ymm10, %ymm10
+        vpmullw %ymm0, %ymm11, %ymm11
         vpsubw %ymm6, %ymm12, %ymm6
         vpsubw %ymm7, %ymm13, %ymm7
         vpsubw %ymm10, %ymm14, %ymm10
@@ -424,23 +424,23 @@ PQCP_MLKEM_NATIVE_MLKEM768_invntt_avx2:
         vpsubw %ymm4, %ymm8, %ymm12
         vpaddw %ymm8, %ymm4, %ymm4
         vpsubw %ymm5, %ymm9, %ymm13
-        vpmullw %ymm2, %ymm12, %ymm8
+        vpmulhrsw %ymm2, %ymm12, %ymm8
         vpaddw %ymm9, %ymm5, %ymm5
         vpsubw %ymm6, %ymm10, %ymm14
-        vpmullw %ymm2, %ymm13, %ymm9
+        vpmulhrsw %ymm2, %ymm13, %ymm9
         vpaddw %ymm10, %ymm6, %ymm6
         vpsubw %ymm7, %ymm11, %ymm15
-        vpmullw %ymm2, %ymm14, %ymm10
+        vpmulhrsw %ymm2, %ymm14, %ymm10
         vpaddw %ymm11, %ymm7, %ymm7
-        vpmullw %ymm2, %ymm15, %ymm11
-        vpmulhw %ymm3, %ymm12, %ymm12
-        vpmulhw %ymm3, %ymm13, %ymm13
-        vpmulhw %ymm3, %ymm14, %ymm14
-        vpmulhw %ymm3, %ymm15, %ymm15
-        vpmulhw %ymm0, %ymm8, %ymm8
-        vpmulhw %ymm0, %ymm9, %ymm9
-        vpmulhw %ymm0, %ymm10, %ymm10
-        vpmulhw %ymm0, %ymm11, %ymm11
+        vpmulhrsw %ymm2, %ymm15, %ymm11
+        vpmullw %ymm3, %ymm12, %ymm12
+        vpmullw %ymm3, %ymm13, %ymm13
+        vpmullw %ymm3, %ymm14, %ymm14
+        vpmullw %ymm3, %ymm15, %ymm15
+        vpmullw %ymm0, %ymm8, %ymm8
+        vpmullw %ymm0, %ymm9, %ymm9
+        vpmullw %ymm0, %ymm10, %ymm10
+        vpmullw %ymm0, %ymm11, %ymm11
         vpsubw %ymm8, %ymm12, %ymm8
         vpsubw %ymm9, %ymm13, %ymm9
         vpsubw %ymm10, %ymm14, %ymm10
@@ -467,23 +467,23 @@ PQCP_MLKEM_NATIVE_MLKEM768_invntt_avx2:
         vpsubw %ymm3, %ymm5, %ymm12
         vpaddw %ymm5, %ymm3, %ymm3
         vpsubw %ymm4, %ymm7, %ymm13
-        vpmullw %ymm2, %ymm12, %ymm5
+        vpmulhrsw %ymm2, %ymm12, %ymm5
         vpaddw %ymm7, %ymm4, %ymm4
         vpsubw %ymm6, %ymm9, %ymm14
-        vpmullw %ymm2, %ymm13, %ymm7
+        vpmulhrsw %ymm2, %ymm13, %ymm7
         vpaddw %ymm9, %ymm6, %ymm6
         vpsubw %ymm8, %ymm11, %ymm15
-        vpmullw %ymm2, %ymm14, %ymm9
+        vpmulhrsw %ymm2, %ymm14, %ymm9
         vpaddw %ymm11, %ymm8, %ymm8
-        vpmullw %ymm2, %ymm15, %ymm11
-        vpmulhw %ymm10, %ymm12, %ymm12
-        vpmulhw %ymm10, %ymm13, %ymm13
-        vpmulhw %ymm10, %ymm14, %ymm14
-        vpmulhw %ymm10, %ymm15, %ymm15
-        vpmulhw %ymm0, %ymm5, %ymm5
-        vpmulhw %ymm0, %ymm7, %ymm7
-        vpmulhw %ymm0, %ymm9, %ymm9
-        vpmulhw %ymm0, %ymm11, %ymm11
+        vpmulhrsw %ymm2, %ymm15, %ymm11
+        vpmullw %ymm10, %ymm12, %ymm12
+        vpmullw %ymm10, %ymm13, %ymm13
+        vpmullw %ymm10, %ymm14, %ymm14
+        vpmullw %ymm10, %ymm15, %ymm15
+        vpmullw %ymm0, %ymm5, %ymm5
+        vpmullw %ymm0, %ymm7, %ymm7
+        vpmullw %ymm0, %ymm9, %ymm9
+        vpmullw %ymm0, %ymm11, %ymm11
         vpsubw %ymm5, %ymm12, %ymm5
         vpsubw %ymm7, %ymm13, %ymm7
         vpsubw %ymm9, %ymm14, %ymm9
@@ -516,23 +516,23 @@ PQCP_MLKEM_NATIVE_MLKEM768_invntt_avx2:
         vpsubw %ymm10, %ymm4, %ymm12
         vpaddw %ymm4, %ymm10, %ymm10
         vpsubw %ymm3, %ymm8, %ymm13
-        vpmullw %ymm2, %ymm12, %ymm4
+        vpmulhrsw %ymm2, %ymm12, %ymm4
         vpaddw %ymm8, %ymm3, %ymm3
         vpsubw %ymm6, %ymm7, %ymm14
-        vpmullw %ymm2, %ymm13, %ymm8
+        vpmulhrsw %ymm2, %ymm13, %ymm8
         vpaddw %ymm7, %ymm6, %ymm6
         vpsubw %ymm5, %ymm11, %ymm15
-        vpmullw %ymm2, %ymm14, %ymm7
+        vpmulhrsw %ymm2, %ymm14, %ymm7
         vpaddw %ymm11, %ymm5, %ymm5
-        vpmullw %ymm2, %ymm15, %ymm11
-        vpmulhw %ymm9, %ymm12, %ymm12
-        vpmulhw %ymm9, %ymm13, %ymm13
-        vpmulhw %ymm9, %ymm14, %ymm14
-        vpmulhw %ymm9, %ymm15, %ymm15
-        vpmulhw %ymm0, %ymm4, %ymm4
-        vpmulhw %ymm0, %ymm8, %ymm8
-        vpmulhw %ymm0, %ymm7, %ymm7
-        vpmulhw %ymm0, %ymm11, %ymm11
+        vpmulhrsw %ymm2, %ymm15, %ymm11
+        vpmullw %ymm9, %ymm12, %ymm12
+        vpmullw %ymm9, %ymm13, %ymm13
+        vpmullw %ymm9, %ymm14, %ymm14
+        vpmullw %ymm9, %ymm15, %ymm15
+        vpmullw %ymm0, %ymm4, %ymm4
+        vpmullw %ymm0, %ymm8, %ymm8
+        vpmullw %ymm0, %ymm7, %ymm7
+        vpmullw %ymm0, %ymm11, %ymm11
         vpsubw %ymm4, %ymm12, %ymm4
         vpsubw %ymm8, %ymm13, %ymm8
         vpsubw %ymm7, %ymm14, %ymm7
@@ -554,23 +554,23 @@ PQCP_MLKEM_NATIVE_MLKEM768_invntt_avx2:
         vpsubw %ymm9, %ymm3, %ymm12
         vpaddw %ymm3, %ymm9, %ymm9
         vpsubw %ymm10, %ymm5, %ymm13
-        vpmullw %ymm2, %ymm12, %ymm3
+        vpmulhrsw %ymm2, %ymm12, %ymm3
         vpaddw %ymm5, %ymm10, %ymm10
         vpsubw %ymm6, %ymm8, %ymm14
-        vpmullw %ymm2, %ymm13, %ymm5
+        vpmulhrsw %ymm2, %ymm13, %ymm5
         vpaddw %ymm8, %ymm6, %ymm6
         vpsubw %ymm4, %ymm11, %ymm15
-        vpmullw %ymm2, %ymm14, %ymm8
+        vpmulhrsw %ymm2, %ymm14, %ymm8
         vpaddw %ymm11, %ymm4, %ymm4
-        vpmullw %ymm2, %ymm15, %ymm11
-        vpmulhw %ymm7, %ymm12, %ymm12
-        vpmulhw %ymm7, %ymm13, %ymm13
-        vpmulhw %ymm7, %ymm14, %ymm14
-        vpmulhw %ymm7, %ymm15, %ymm15
-        vpmulhw %ymm0, %ymm3, %ymm3
-        vpmulhw %ymm0, %ymm5, %ymm5
-        vpmulhw %ymm0, %ymm8, %ymm8
-        vpmulhw %ymm0, %ymm11, %ymm11
+        vpmulhrsw %ymm2, %ymm15, %ymm11
+        vpmullw %ymm7, %ymm12, %ymm12
+        vpmullw %ymm7, %ymm13, %ymm13
+        vpmullw %ymm7, %ymm14, %ymm14
+        vpmullw %ymm7, %ymm15, %ymm15
+        vpmullw %ymm0, %ymm3, %ymm3
+        vpmullw %ymm0, %ymm5, %ymm5
+        vpmullw %ymm0, %ymm8, %ymm8
+        vpmullw %ymm0, %ymm11, %ymm11
         vpsubw %ymm3, %ymm12, %ymm3
         vpsubw %ymm5, %ymm13, %ymm5
         vpsubw %ymm8, %ymm14, %ymm8
@@ -592,23 +592,23 @@ PQCP_MLKEM_NATIVE_MLKEM768_invntt_avx2:
         vpsubw %ymm7, %ymm10, %ymm12
         vpaddw %ymm10, %ymm7, %ymm7
         vpsubw %ymm9, %ymm4, %ymm13
-        vpmullw %ymm2, %ymm12, %ymm10
+        vpmulhrsw %ymm2, %ymm12, %ymm10
         vpaddw %ymm4, %ymm9, %ymm9
         vpsubw %ymm6, %ymm5, %ymm14
-        vpmullw %ymm2, %ymm13, %ymm4
+        vpmulhrsw %ymm2, %ymm13, %ymm4
         vpaddw %ymm5, %ymm6, %ymm6
         vpsubw %ymm3, %ymm11, %ymm15
-        vpmullw %ymm2, %ymm14, %ymm5
+        vpmulhrsw %ymm2, %ymm14, %ymm5
         vpaddw %ymm11, %ymm3, %ymm3
-        vpmullw %ymm2, %ymm15, %ymm11
-        vpmulhw %ymm8, %ymm12, %ymm12
-        vpmulhw %ymm8, %ymm13, %ymm13
-        vpmulhw %ymm8, %ymm14, %ymm14
-        vpmulhw %ymm8, %ymm15, %ymm15
-        vpmulhw %ymm0, %ymm10, %ymm10
-        vpmulhw %ymm0, %ymm4, %ymm4
-        vpmulhw %ymm0, %ymm5, %ymm5
-        vpmulhw %ymm0, %ymm11, %ymm11
+        vpmulhrsw %ymm2, %ymm15, %ymm11
+        vpmullw %ymm8, %ymm12, %ymm12
+        vpmullw %ymm8, %ymm13, %ymm13
+        vpmullw %ymm8, %ymm14, %ymm14
+        vpmullw %ymm8, %ymm15, %ymm15
+        vpmullw %ymm0, %ymm10, %ymm10
+        vpmullw %ymm0, %ymm4, %ymm4
+        vpmullw %ymm0, %ymm5, %ymm5
+        vpmullw %ymm0, %ymm11, %ymm11
         vpsubw %ymm10, %ymm12, %ymm10
         vpsubw %ymm4, %ymm13, %ymm4
         vpsubw %ymm5, %ymm14, %ymm5
@@ -638,23 +638,23 @@ PQCP_MLKEM_NATIVE_MLKEM768_invntt_avx2:
         vpsubw %ymm4, %ymm8, %ymm12
         vpaddw %ymm8, %ymm4, %ymm4
         vpsubw %ymm5, %ymm9, %ymm13
-        vpmullw %ymm2, %ymm12, %ymm8
+        vpmulhrsw %ymm2, %ymm12, %ymm8
         vpaddw %ymm9, %ymm5, %ymm5
         vpsubw %ymm6, %ymm10, %ymm14
-        vpmullw %ymm2, %ymm13, %ymm9
+        vpmulhrsw %ymm2, %ymm13, %ymm9
         vpaddw %ymm10, %ymm6, %ymm6
         vpsubw %ymm7, %ymm11, %ymm15
-        vpmullw %ymm2, %ymm14, %ymm10
+        vpmulhrsw %ymm2, %ymm14, %ymm10
         vpaddw %ymm11, %ymm7, %ymm7
-        vpmullw %ymm2, %ymm15, %ymm11
-        vpmulhw %ymm3, %ymm12, %ymm12
-        vpmulhw %ymm3, %ymm13, %ymm13
-        vpmulhw %ymm3, %ymm14, %ymm14
-        vpmulhw %ymm3, %ymm15, %ymm15
-        vpmulhw %ymm0, %ymm8, %ymm8
-        vpmulhw %ymm0, %ymm9, %ymm9
-        vpmulhw %ymm0, %ymm10, %ymm10
-        vpmulhw %ymm0, %ymm11, %ymm11
+        vpmulhrsw %ymm2, %ymm15, %ymm11
+        vpmullw %ymm3, %ymm12, %ymm12
+        vpmullw %ymm3, %ymm13, %ymm13
+        vpmullw %ymm3, %ymm14, %ymm14
+        vpmullw %ymm3, %ymm15, %ymm15
+        vpmullw %ymm0, %ymm8, %ymm8
+        vpmullw %ymm0, %ymm9, %ymm9
+        vpmullw %ymm0, %ymm10, %ymm10
+        vpmullw %ymm0, %ymm11, %ymm11
         vpsubw %ymm8, %ymm12, %ymm8
         vpsubw %ymm9, %ymm13, %ymm9
         vpsubw %ymm10, %ymm14, %ymm10
@@ -680,23 +680,23 @@ PQCP_MLKEM_NATIVE_MLKEM768_invntt_avx2:
         vpsubw %ymm4, %ymm8, %ymm12
         vpaddw %ymm8, %ymm4, %ymm4
         vpsubw %ymm5, %ymm9, %ymm13
-        vpmullw %ymm2, %ymm12, %ymm8
+        vpmulhrsw %ymm2, %ymm12, %ymm8
         vpaddw %ymm9, %ymm5, %ymm5
         vpsubw %ymm6, %ymm10, %ymm14
-        vpmullw %ymm2, %ymm13, %ymm9
+        vpmulhrsw %ymm2, %ymm13, %ymm9
         vpaddw %ymm10, %ymm6, %ymm6
         vpsubw %ymm7, %ymm11, %ymm15
-        vpmullw %ymm2, %ymm14, %ymm10
+        vpmulhrsw %ymm2, %ymm14, %ymm10
         vpaddw %ymm11, %ymm7, %ymm7
-        vpmullw %ymm2, %ymm15, %ymm11
-        vpmulhw %ymm3, %ymm12, %ymm12
-        vpmulhw %ymm3, %ymm13, %ymm13
-        vpmulhw %ymm3, %ymm14, %ymm14
-        vpmulhw %ymm3, %ymm15, %ymm15
-        vpmulhw %ymm0, %ymm8, %ymm8
-        vpmulhw %ymm0, %ymm9, %ymm9
-        vpmulhw %ymm0, %ymm10, %ymm10
-        vpmulhw %ymm0, %ymm11, %ymm11
+        vpmulhrsw %ymm2, %ymm15, %ymm11
+        vpmullw %ymm3, %ymm12, %ymm12
+        vpmullw %ymm3, %ymm13, %ymm13
+        vpmullw %ymm3, %ymm14, %ymm14
+        vpmullw %ymm3, %ymm15, %ymm15
+        vpmullw %ymm0, %ymm8, %ymm8
+        vpmullw %ymm0, %ymm9, %ymm9
+        vpmullw %ymm0, %ymm10, %ymm10
+        vpmullw %ymm0, %ymm11, %ymm11
         vpsubw %ymm8, %ymm12, %ymm8
         vpsubw %ymm9, %ymm13, %ymm9
         vpsubw %ymm10, %ymm14, %ymm10
